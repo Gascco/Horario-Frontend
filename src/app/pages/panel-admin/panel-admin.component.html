@@ -1,46 +1,42 @@
-<div class="d-flex flex-column min-vh-100">
+<div class="d-flex bg-light" style="min-height: 100vh;">
+  <app-sidebar></app-sidebar>
 
-  <div class="d-flex flex-grow-1">
-    <!-- Sidebar con secciones de tu proyecto -->
-    <main class="flex-grow-1 p-4 bg-light">
-      <div class="container-fluid">
-        <h3 class="mb-4 text-primary">Gestión de Campus: Horarios y Asignaciones</h3>
+  <div class="w-100 d-flex flex-column" style="margin-left: 250px;">
+    <app-header></app-header>
+
+    <div class="container-fluid p-4">
+      <h3 class="mb-4 fw-bold" style="color: #2B4D92;">Resumen de Horarios Activos</h3>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom py-3">
+          <h5 class="mb-0 fw-bold"><i class="fas fa-layer-group me-2 text-primary"></i> Horarios por Grado y Sección</h5>
+        </div>
         
-        <div class="row">
-          <!-- Tarjeta de Alumnos -->
-          <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-              <div class="card-body">
-                <h5 class="card-title text-primary"><i class="bi bi-people"></i> Gestión de Alumnos</h5>
-                <p class="card-text">Administra la vista y asignación de estudiantes en el campus.</p>
-                <button class="btn btn-primary btn-sm">Ir a Alumnos</button>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center p-4 transition-hover" *ngFor="let horario of listaHorarios">
+              <div class="d-flex align-items-center">
+                <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-3 shadow-sm" style="width: 50px; height: 50px; background-color: #2B4D92 !important;">
+                  <i class="fas fa-graduation-cap fs-4"></i>
+                </div>
+                <div>
+                  <h5 class="mb-0 fw-bold">Horario: {{ horario.periodoAcademico }}</h5>
+                  <small class="text-muted">ID Sistema: {{ horario.idHorario || horario.id }} | Generado: {{ horario.fechaGeneracion }}</small>
+                </div>
               </div>
-            </div>
-          </div>
+              
+              <button class="btn btn-outline-primary px-4 rounded-pill" routerLink="/horarios">
+                Administrar <i class="fas fa-arrow-right ms-2"></i>
+              </button>
+            </li>
 
-          <!-- Tarjeta de Profesores -->
-          <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-              <div class="card-body">
-                <h5 class="card-title text-primary"><i class="bi bi-person-badge"></i> Gestión de Profesores</h5>
-                <p class="card-text">Configura la disponibilidad y vista de catedráticos.</p>
-                <button class="btn btn-primary btn-sm">Ir a Profesores</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tarjeta de Generador -->
-          <div class="col-md-4">
-            <div class="card shadow-sm border-0 border-primary">
-              <div class="card-body">
-                <h5 class="card-title text-primary"><i class="bi bi-calendar-check"></i> Motor de Generación</h5>
-                <p class="card-text">Ejecuta la generación automática de horarios.</p>
-                <button class="btn btn-success btn-sm">Generar Horario</button>
-              </div>
-            </div>
-          </div>
+            <li class="list-group-item text-center py-5 text-muted" *ngIf="listaHorarios && listaHorarios.length === 0">
+              Aún no hay horarios generados en la base de datos.
+            </li>
+          </ul>
         </div>
       </div>
-    </main>
+
+    </div>
   </div>
 </div>

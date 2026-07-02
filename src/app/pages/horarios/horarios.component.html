@@ -1,0 +1,100 @@
+<div class="d-flex bg-light" style="min-height: 100vh;">
+  <app-sidebar></app-sidebar>
+  <div class="w-100 d-flex flex-column" style="margin-left: 250px;">
+    <app-header></app-header>
+
+    <div class="container-fluid p-4">
+      <div class="row">
+        
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-header text-white" style="background-color: #2B4D92;">
+              <h5 class="mb-0"><i class="fas fa-list"></i> Horarios</h5>
+            </div>
+            <div class="card-body p-0 overflow-auto" style="max-height: 80vh;">
+              <div class="list-group list-group-flush">
+                <button type="button" class="list-group-item list-group-item-action p-3" 
+                        *ngFor="let h of horariosList" 
+                        [class.active]="horarioSeleccionado === h"
+                        (click)="verDetalle(h)">
+                  <h6 class="fw-bold mb-1">Periodo: {{ h.periodoAcademico }}</h6>
+                  <small [class.text-white]="horarioSeleccionado === h" [class.text-muted]="horarioSeleccionado !== h">
+                    Estado: {{ h.estado }} | Versión: {{ h.version }}
+                  </small>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card shadow-sm border-0 h-100" *ngIf="horarioSeleccionado">
+            
+            <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+              <h5 class="mb-0 fw-bold" style="color: #2B4D92;">Detalle del Horario</h5>
+              <div>
+                <button class="btn btn-warning btn-sm me-2 fw-bold text-dark" (click)="modificar()">
+                  <i class="fas fa-edit"></i> Modificar
+                </button>
+                <button class="btn btn-danger btn-sm fw-bold" (click)="darDeBaja()">
+                  <i class="fas fa-trash-alt"></i> Dar de Baja
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body bg-light">
+              <div class="row mb-4">
+                <div class="col-md-4"><strong>Periodo:</strong> {{ horarioSeleccionado.periodoAcademico }}</div>
+                <div class="col-md-4"><strong>Generado:</strong> {{ horarioSeleccionado.fechaGeneracion }}</div>
+                <div class="col-md-4"><strong>Estado:</strong> <span class="badge bg-success">{{ horarioSeleccionado.estado }}</span></div>
+              </div>
+
+              <div class="table-responsive bg-white shadow-sm rounded">
+                <table class="table table-bordered table-striped text-center align-middle mb-0" style="min-width: 600px; font-size: 0.85rem;">
+                  <thead class="table-light">
+                    <tr>
+                      <th><i class="far fa-clock"></i> Hora</th>
+                      <th *ngFor="let dia of dias">{{ dia.substring(0, 3) }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                        <tr *ngFor="let bloque of bloques">
+                            <td class="fw-bold text-muted bg-light" style="font-size: 0.75rem;">
+                            {{ bloque.inicio }}<br>{{ bloque.fin }}
+                            </td>
+                            
+                            <td *ngIf="bloque.tipo === 'receso'" colspan="5" class="text-dark fw-bold text-uppercase bg-warning">
+                            {{ bloque.nombre }}
+                            </td>
+
+                            <ng-container *ngIf="bloque.tipo === 'clase'">
+                            <td *ngFor="let dia of dias" class="p-1 align-middle">
+                                <div *ngIf="obtenerClase(dia, bloque.id) as clase" 
+                                    class="bg-primary text-white rounded p-1 shadow-sm" 
+                                    style="font-size: 0.7rem;">
+                                <div class="fw-bold">{{ clase.cargaAcademica.curso.nombreCurso }}</div>
+                                <div style="font-size: 0.65rem;">{{ clase.cargaAcademica.docente.nombreCompleto }}</div>
+                                <div style="font-size: 0.65rem;">Aula: {{ clase.aula.nombreNumero }}</div>
+                                </div>
+                            </td>
+                            </ng-container>
+                        </tr>
+                    </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="card shadow-sm border-0 h-100 d-flex justify-content-center align-items-center" *ngIf="!horarioSeleccionado">
+            <div class="text-center text-muted opacity-50">
+              <i class="fas fa-hand-pointer fa-4x mb-3"></i>
+              <h5>Selecciona un horario de la lista<br>para ver su calendario.</h5>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,5 +1,17 @@
-<div class="container-fluid vh-100 d-flex flex-column flex-md-row p-0">
-  <!-- Imagen izquierda (solo visible en pantallas medianas o mayores) -->
+<div *ngIf="isLoading" 
+     class="position-fixed top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center bg-white" 
+     style="z-index: 9999; transition: opacity 0.5s ease-in-out;"
+     [style.opacity]="isFadingOut ? '0' : '1'">
+     
+  <img src="assets/logo-ceibos.png" alt="Logo Ceibos" class="mb-4" style="max-height: 180px; animation: fadeIn 1.5s;">
+  <h2 class="fw-bold mb-4" style="color: #2B4D92;">¡Bienvenido!</h2>
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+</div>
+
+<div *ngIf="!isLoading" class="container-fluid vh-100 d-flex flex-column flex-md-row p-0">
+  
   <div class="col-md-6 d-none d-md-block p-0">
     <img 
       src="assets/ceibos.png" 
@@ -7,23 +19,21 @@
       class="img-fluid w-100 h-100 object-fit-cover">
   </div>
 
-  <!-- Panel derecho -->
   <div class="col-12 col-md-6 d-flex align-items-center justify-content-center bg-white p-4">
     <div class="w-100" style="max-width: 380px;">
-      <!-- Logo -->
+      
       <div class="text-center mb-4">
-        <img class="logoCeibos" src="assets/logo-ceibos.png" alt="Logo Ceibos" class="img-fluid logoCeibos">
+        <img class="logoCeibos" src="assets/logo-ceibos.png" alt="Logo Ceibos" class="img-fluid" style="max-height: 120px;">
       </div>
 
-      <!-- Formulario -->
       <form (ngSubmit)="onLogin()" [formGroup]="loginForm">
         <div class="mb-3">
-          <label for="email" class="form-label">Correo:</label>
+          <label for="email" class="form-label fw-bold">Correo:</label>
           <input type="email" id="email" class="form-control" formControlName="email" placeholder="Ingresa tu correo">
         </div>
 
         <div class="mb-3">
-          <label for="password" class="form-label">Contraseña:</label>
+          <label for="password" class="form-label fw-bold">Contraseña:</label>
           <div class="input-group">
             <input 
               [type]="showPassword ? 'text' : 'password'" 
@@ -35,11 +45,14 @@
               <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
             </button>
           </div>
-          <small class="text-end d-block mt-1"><a href="#">¿Olvidaste tu contraseña?</a></small>
+          <small class="text-end d-block mt-1"><a href="#" class="text-decoration-none">¿Olvidaste tu contraseña?</a></small>
         </div>
 
-          <button type="submit" class="btn btn-custom-login w-100 mt-3">Iniciar Sesión</button>
+        <button type="submit" class="btn btn-custom-login w-100 mt-3" [disabled]="loginForm.invalid">
+          Iniciar Sesión
+        </button>
       </form>
+
     </div>
   </div>
 </div>

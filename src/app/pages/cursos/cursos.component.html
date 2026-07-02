@@ -1,0 +1,54 @@
+<div class="d-flex bg-light" style="min-height: 100vh;">
+  <app-sidebar></app-sidebar>
+  <div class="w-100 d-flex flex-column" style="margin-left: 250px;">
+    <app-header></app-header>
+
+    <div class="container-fluid p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold" style="color: #2B4D92;">Gestión de Cursos</h3>
+        <button class="btn btn-success fw-bold shadow-sm"><i class="fas fa-plus"></i> Agregar Curso</button>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4 bg-white">
+        <div class="card-body d-flex gap-3 align-items-center py-3 flex-wrap">
+          
+          <div class="input-group" style="flex: 2; min-width: 250px;">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" placeholder="Buscar curso..." [(ngModel)]="filtroTexto">
+          </div>
+
+          <select class="form-select text-secondary fw-bold" [(ngModel)]="filtroGrado" style="flex: 1; min-width: 180px;">
+            <option value="">Todos los Grados</option>
+            <option *ngFor="let grado of gradosUnicos" [value]="grado">{{ grado }}</option>
+          </select>
+
+          <button class="btn btn-outline-primary fw-bold px-4" (click)="toggleOrden()" style="min-width: 130px;">
+            <i class="fas fs-5 align-middle me-1" [ngClass]="orden === 'az' ? 'fa-sort-alpha-down' : 'fa-sort-alpha-up-alt'"></i>
+            {{ orden === 'az' ? 'A - Z' : 'Z - A' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <div class="list-group-item p-4 d-flex justify-content-between align-items-center" *ngFor="let curso of cursosFiltrados">
+              <div>
+                <h5 class="fw-bold mb-1" style="color: #2B4D92;">{{ curso.nombreCurso }}</h5>
+                <p class="mb-0 text-muted"><i class="fas fa-graduation-cap me-1"></i> Grado: {{ curso.gradoCorrespondiente }}</p>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary me-2"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="p-4 text-center text-muted" *ngIf="cursosFiltrados.length === 0">
+              <i class="fas fa-inbox fa-3x mb-3 opacity-50"></i>
+              <h5>No se encontraron cursos.</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

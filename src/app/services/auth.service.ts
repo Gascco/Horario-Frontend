@@ -11,19 +11,19 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   iniciarSesion(credenciales: any): Observable<any> {
-  console.log("Enviando petición a:", this.apiUrl + '/login');
-  return this.http.post(`${this.apiUrl}/login`, credenciales);
-}
+    console.log("Enviando petición a:", this.apiUrl + '/login');
+    return this.http.post(`${this.apiUrl}/login`, credenciales);
+  }
 
   guardarToken(token: string): void {
-    localStorage.setItem('jwt_token', token);
+    localStorage.setItem('token', token);
   }
 
   obtenerToken(): string | null {
-    return localStorage.getItem('jwt_token');
+    return localStorage.getItem('token');
   }
 
   cerrarSesion(): void {
-    localStorage.removeItem('jwt_token');
+    localStorage.removeItem('token');
   }
 }

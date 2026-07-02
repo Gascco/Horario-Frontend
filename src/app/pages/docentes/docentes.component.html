@@ -1,0 +1,65 @@
+<div class="d-flex bg-light" style="min-height: 100vh;">
+  <app-sidebar></app-sidebar>
+  <div class="w-100 d-flex flex-column" style="margin-left: 250px;">
+    <app-header></app-header>
+
+    <div class="container-fluid p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold" style="color: #2B4D92;">Directorio de Docentes</h3>
+        <button class="btn btn-success fw-bold shadow-sm">
+          <i class="fas fa-plus"></i> Agregar Docente
+        </button>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4 bg-white">
+        <div class="card-body d-flex gap-3 align-items-center py-3 flex-wrap">
+          
+          <div class="input-group" style="flex: 2; min-width: 250px;">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" placeholder="Buscar por nombre..." [(ngModel)]="filtroTexto">
+          </div>
+
+          <select class="form-select text-secondary fw-bold" [(ngModel)]="filtroEspecialidad" style="flex: 1; min-width: 150px;">
+            <option value="">Todas las Especialidades</option>
+            <option *ngFor="let esp of especialidadesUnicas" [value]="esp">{{ esp }}</option>
+          </select>
+
+          <select class="form-select text-secondary fw-bold" [(ngModel)]="filtroJornada" style="flex: 1; min-width: 150px;">
+            <option value="">Todas las Jornadas</option>
+            <option *ngFor="let jor of jornadasUnicas" [value]="jor">{{ jor }}</option>
+          </select>
+
+          <button class="btn btn-outline-primary fw-bold px-4" (click)="toggleOrden()" style="min-width: 130px;">
+            <i class="fas fs-5 align-middle me-1" [ngClass]="orden === 'az' ? 'fa-sort-alpha-down' : 'fa-sort-alpha-up-alt'"></i>
+            {{ orden === 'az' ? 'A - Z' : 'Z - A' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <div class="list-group-item p-4 d-flex justify-content-between align-items-center" *ngFor="let docente of docentesFiltrados">
+              <div>
+                <h5 class="fw-bold mb-1" style="color: #2B4D92;">{{ docente.nombreCompleto }}</h5>
+                <p class="mb-0 text-muted">
+                  <i class="fas fa-book me-1"></i> Especialidad: {{ docente.especialidad }} | 
+                  <i class="fas fa-clock me-1 ms-2"></i> Jornada: {{ docente.tipoJornada }}
+                </p>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary me-2"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            
+            <div class="p-4 text-center text-muted" *ngIf="docentesFiltrados.length === 0">
+              <i class="fas fa-inbox fa-3x mb-3 opacity-50"></i>
+              <h5>No se encontraron docentes.</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
