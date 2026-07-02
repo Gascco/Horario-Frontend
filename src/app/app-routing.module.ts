@@ -1,7 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { LoginComponent } from './components/login/login.component';
+import { PanelAdminComponent } from './pages/panel-admin/panel-admin.component'; 
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: 'login', component: LoginComponent },
+  { path: 'panel-admin', component: PanelAdminComponent }, 
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '**', redirectTo: '/login' } 
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
