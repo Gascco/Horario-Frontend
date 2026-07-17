@@ -95,7 +95,12 @@ export class GenerarHorarioComponent implements OnInit {
       error: (err) => {
         this.isGenerating = false;
         console.error('Error al generar:', err);
-        Toast.fire({ icon: 'error', title: 'Error en el motor de generación.' });
+        
+        if (err.error?.error_code === 'HORARIO_DUPLICADO') {
+          Toast.fire({ icon: 'warning', title: 'Esta sección ya tiene un horario asignado.' });
+        } else {
+          Toast.fire({ icon: 'error', title: 'Error en el motor de generación.' });
+        }
       }
     });
   }
@@ -110,15 +115,22 @@ export class GenerarHorarioComponent implements OnInit {
   }
 
   guardarHorario() {
-    if (!this.opcionSeleccionada) return;
-    this.horarioService.guardarHorarioDefinitivo(this.opcionSeleccionada).subscribe({
-      next: (res) => {
-        Toast.fire({ icon: 'success', title: '¡Horario guardado con éxito!' });
-        this.router.navigate(['/panel-admin']);
-      },
-      error: (err) => {
-        Toast.fire({ icon: 'error', title: 'No se pudo guardar el horario.' });
-      }
-    });
-  }
+  if (!this.opcionSeleccionada) return;
+
+  const payload = {
+    ...this.opcionSeleccionada,
+    idSeccion: this.seccionSeleccionadaId 
+  };
+
+  this.horarioService.guardarHorarioDefinitivo(payload).subscribe({
+    next: (res) => {
+      Toast.fire({ icon: 'success', title: '¡Horario guardado con éxito!' });
+      this.router.navigate(['/panel-admin']);
+    },
+    error: (err) => {
+      console.error("Error del servidor:", err);
+      Swal.fire('Error', err.error?.error || 'No se pudo guardar el horario.', 'error');
+    }
+  });
+}
 }
